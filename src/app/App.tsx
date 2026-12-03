@@ -1,8 +1,9 @@
+
 import { useState } from 'react'
 
 import PageLayout from '../components/layout/PageLayout'
 import Home from '../pages/Home'
-import Hobbies from '../pages/Hobbies'
+import Projects from '../pages/Projects'
 import Travels from '../pages/Travels'
 import Contact from '../pages/Contact'
 
@@ -13,12 +14,16 @@ export default function App() {
     switch (activePage) {
       case 'home':
         return <Home />
-      case 'hobbies':
-        return <Hobbies />
+
+      case 'projects':
+        return <Projects />
+
       case 'travels':
         return <Travels />
+
       case 'contact':
         return <Contact />
+
       default:
         return <Home />
     }
