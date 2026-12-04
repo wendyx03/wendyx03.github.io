@@ -14,7 +14,7 @@ export default function App() {
     function renderPage() {
         switch (activePage) {
             case 'home':
-                return <Home />
+                return <Home onPageChange={setActivePage} />
 
             case 'about':
                 return <About />
@@ -29,7 +29,7 @@ export default function App() {
                 return <Contact />
 
             default:
-                return <Home />
+                return <Home onPageChange={setActivePage} />
         }
     }
 
