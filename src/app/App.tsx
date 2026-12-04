@@ -3,38 +3,42 @@ import { useState } from 'react'
 
 import PageLayout from '../components/layout/PageLayout'
 import Home from '../pages/Home'
+import About from '../pages/About'
 import Projects from '../pages/Projects'
 import Travels from '../pages/Travels'
 import Contact from '../pages/Contact'
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home')
+    const [activePage, setActivePage] = useState('home')
 
-  function renderPage() {
-    switch (activePage) {
-      case 'home':
-        return <Home />
+    function renderPage() {
+        switch (activePage) {
+            case 'home':
+                return <Home />
 
-      case 'projects':
-        return <Projects />
+            case 'about':
+                return <About />
 
-      case 'travels':
-        return <Travels />
+            case 'projects':
+                return <Projects />
 
-      case 'contact':
-        return <Contact />
+            case 'travels':
+                return <Travels />
 
-      default:
-        return <Home />
+            case 'contact':
+                return <Contact />
+
+            default:
+                return <Home />
+        }
     }
-  }
 
-  return (
-    <PageLayout
-      activePage={activePage}
-      onPageChange={setActivePage}
-    >
-      {renderPage()}
-    </PageLayout>
-  )
+    return (
+        <PageLayout
+            activePage={activePage}
+            onPageChange={setActivePage}
+        >
+            {renderPage()}
+        </PageLayout>
+    )
 }
