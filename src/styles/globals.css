@@ -1,276 +1,341 @@
 
 @import "tailwindcss";
 
+/* ==================== COLOUR THEME ==================== */
+
+@theme {
+    --color-midnight: #02000D;
+    --color-navy: #07203F;
+    --color-cream: #F5EFE8;
+    --color-peach: #D9AA90;
+    --color-terracotta: #A65E46;
+    --color-ivory: #FFFCF8;
+    --color-soft-peach: #EAD4C4;
+    --color-sand: #E6D8CC;
+}
+
 /* ==================== GLOBAL STYLES ==================== */
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    rgba(55, 14, 154, 1) 0%,
-    rgba(39, 63, 184, 1) 50%,
-    rgba(42, 130, 170, 1) 100%
-  );
-  background-attachment: fixed;
-  font-family: "Times New Roman", serif;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: "Times New Roman", serif;
 }
 
 #root {
-  min-height: 100vh;
-  width: 100%;
+    min-height: 100vh;
+    width: 100%;
+}
+
+::selection {
+    background-color: var(--color-soft-peach);
+    color: var(--color-navy);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 4px;
 }
 
 .main {
-  min-height: 100vh;
-  width: 100%;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ==================== NAVBAR ==================== */
-
-.navBar {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  width: 100%;
-  background-color: rgba(26, 44, 59, 0.4);
-}
-
-.navLinks {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 50%;
-  margin: 0;
-  padding: 1.5%;
-}
-
-.navLinks a,
-.navLinks button {
-  color: rgb(240, 240, 240);
-  text-align: center;
-  padding: 0;
-  font-size: 3vh;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-}
-
-.navLinks a:hover,
-.navLinks button:hover {
-  color: white;
-  text-shadow: 3px 3px 5px rgb(90, 90, 90);
-}
-
-.navLinks a:active,
-.navLinks button:active {
-  color: white;
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* ==================== ABOUT ME ==================== */
 
 .slideshow-container {
-  position: relative;
-  max-width: 80%;
-  margin: 130px auto 0;
-  overflow: hidden;
+    position: relative;
+    max-width: 80%;
+    margin: 130px auto 0;
+    overflow: hidden;
 }
 
 .slide {
-  display: none;
-  position: relative;
-  width: 100%;
+    display: none;
+    position: relative;
+    width: 100%;
 }
 
 .slide.active {
-  display: block;
+    display: block;
 }
 
 .slide img {
-  width: 100%;
-  height: 550px;
-  display: block;
-  filter: invert(100%);
+    width: 100%;
+    height: 550px;
+    display: block;
+    filter: none;
 }
 
 .slide p {
-  margin: 1em 0;
+    margin: 1em 0;
 }
 
 /* Slide 1 */
 
 .slide-text1 {
-  position: absolute;
-  top: 50%;
-  left: 45%;
-  width: 40%;
-  color: white;
-  font-size: 18px;
-  text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    width: 40%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
 }
 
 /* Slide 2 */
 
 .slide-text2 {
-  position: absolute;
-  top: 38%;
-  left: 20%;
-  width: 45%;
-  color: white;
-  font-size: 18px;
-  text-align: center;
+    position: absolute;
+    top: 38%;
+    left: 20%;
+    width: 45%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
 }
 
 .classList {
-  text-align: center;
-  list-style-position: inside;
-  list-style-type: "\2728   ";
-  color: #b8b8b8;
-  margin: 1em 0;
-  padding-left: 40px;
+    text-align: center;
+    list-style-position: inside;
+    list-style-type: "\2728   ";
+    color: var(--color-terracotta);
+    margin: 1em 0;
+    padding-left: 40px;
 }
 
 /* Slide 3 */
 
 .slide-text3 {
-  position: absolute;
-  top: 40%;
-  left: 10%;
-  width: 40%;
-  color: white;
-  font-size: 18px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    width: 40%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Spinning smiley face */
 
 .smileyFace {
-  display: flex;
-  width: 25%;
-  animation: spinSmileyFace 3s
-    cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+    display: flex;
+    width: 25%;
+    animation: spinSmileyFace 3s
+        cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
 }
 
 .smileyFace img {
-  filter: invert(0%);
-  max-width: 100%;
-  height: auto;
+    filter: none;
+    max-width: 100%;
+    height: auto;
 }
 
 @keyframes spinSmileyFace {
-  from {
-    transform: rotate(0deg);
-  }
+    from {
+        transform: rotate(0deg);
+    }
 
-  to {
-    transform: rotate(360deg);
-  }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* Slideshow navigation buttons */
 
 .prev,
 .next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(26, 44, 59, 0.4);
-  color: white;
-  padding: 15px;
-  cursor: pointer;
-  border: none;
-  border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    border: 1px solid var(--color-sand);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(7, 32, 63, 0.06);
+    transition: all 0.25s ease;
 }
 
 .prev {
-  left: 10px;
+    left: 10px;
 }
 
 .next {
-  right: 10px;
+    right: 10px;
 }
 
 .prev:hover,
 .next:hover {
-  background-color: rgba(7, 13, 17, 0.52);
+    background-color: var(--color-navy);
+    color: var(--color-cream);
+    border-color: var(--color-navy);
+    box-shadow: 0 4px 16px rgba(7, 32, 63, 0.15);
 }
 
 /* ==================== TRAVELS ==================== */
 
 #map {
-  width: 80%;
-  height: 500px;
-  margin: 130px auto 0;
-  border: 2px solid white;
+    width: 80%;
+    height: 500px;
+    margin: 130px auto 0;
+    border: 1px solid var(--color-sand);
+    border-radius: 20px;
+    overflow: hidden;
+    color: var(--color-navy);
+    box-shadow: 0 8px 30px rgba(7, 32, 63, 0.08);
 }
 
 .gm-style-iw-chr {
-  height: 10px;
+    height: 10px;
 }
 
 #mapCaption {
-  text-align: center;
-  color: white;
-  font-size: 24px;
+    text-align: center;
+    color: var(--color-navy);
+    font-size: 20px;
 }
 
 #mapCaption p {
-  margin: 1em 0;
+    margin: 1em 0;
 }
 
 /* ==================== CONTACTS ==================== */
 
 .contacts-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
 }
 
 .contact {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 25px;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 25px;
 }
 
 .contact li {
-  position: relative;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.contact li:hover {
+    transform: translateY(-5px);
 }
 
 .default-image {
-  width: 50px;
-  height: 50px;
-  transition: opacity 0.3s ease;
+    width: 50px;
+    height: 50px;
+    transition: opacity 0.3s ease;
 }
 
 .hover-image {
-  width: 50px;
-  height: 50px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .contact li:hover .default-image {
-  opacity: 0;
+    opacity: 0;
 }
 
 .contact li:hover .hover-image {
-  opacity: 1;
+    opacity: 1;
+}
+
+/* ==================== RESPONSIVE STYLES ==================== */
+
+@media (max-width: 768px) {
+    .slideshow-container {
+        max-width: 95%;
+        margin-top: 130px;
+    }
+
+    .slide img {
+        height: auto;
+    }
+
+    .slide-text1,
+    .slide-text2,
+    .slide-text3 {
+        position: static;
+        width: 100%;
+        font-size: 16px;
+        padding: 16px 24px;
+    }
+
+    .classList {
+        padding-left: 0;
+    }
+
+    .smileyFace {
+        width: 20%;
+    }
+
+    .prev,
+    .next {
+        top: 120px;
+        width: 36px;
+        height: 36px;
+    }
+
+    #map {
+        width: 90%;
+        height: 400px;
+    }
+
+    #mapCaption {
+        font-size: 16px;
+        padding: 0 20px;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .smileyFace {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

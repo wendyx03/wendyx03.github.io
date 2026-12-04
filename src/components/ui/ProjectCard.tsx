@@ -1,92 +1,114 @@
 
 import { ArrowRight, FolderCode } from 'lucide-react'
-import { projects } from '../../data/projects'
+import type { projects } from '../../data/projects'
 
 type ProjectCardProps = {
-project: (typeof projects)[number]
-onClick: () => void
+  project: (typeof projects)[number]
+  onClick: () => void
 }
 
 export default function ProjectCard({
-project,
-onClick,
+  project,
+  onClick,
 }: ProjectCardProps) {
-return (
+  return (
     <button
-    type="button"
-    onClick={onClick}
-    className="
+      type="button"
+      onClick={onClick}
+      className="
         group flex h-full w-full cursor-pointer flex-col
         overflow-hidden rounded-2xl
-        border border-white/20 bg-white/10
-        text-left text-white backdrop-blur-sm
+        border border-sand bg-ivory
+        text-left text-navy
+        shadow-sm shadow-navy/5
         transition-all duration-300
-        hover:-translate-y-2 hover:border-white/50
-        hover:bg-white/20 hover:shadow-xl
-    "
+        hover:-translate-y-2 hover:border-terracotta
+        hover:shadow-xl hover:shadow-navy/10
+      "
     >
-    {/* Project image */}
-    <div className="flex h-48 w-full items-center justify-center overflow-hidden bg-black/15">
+      {/* Project image */}
+      <div className="
+        flex h-48 w-full items-center justify-center
+        overflow-hidden bg-soft-peach
+      ">
         {project.image ? (
-        <img
+          <img
             src={project.image}
             alt={project.title}
             className="
-            h-full w-full object-cover
-            transition-transform duration-300
-            group-hover:scale-105
+              h-full w-full object-cover
+              transition-transform duration-500
+              group-hover:scale-105
             "
-        />
+          />
         ) : (
-        <FolderCode
+          <FolderCode
             size={56}
             strokeWidth={1}
-            className="text-white/60"
-        />
+            className="text-navy/70"
+          />
         )}
-    </div>
+      </div>
 
-    {/* Project information */}
-    <div className="flex flex-1 flex-col gap-3 p-6">
-        <p className="text-sm text-white/60">
-        {project.category}
+      {/* Project information */}
+      <div className="flex w-full flex-1 flex-col gap-3 p-6">
+
+        {/* Category */}
+        <p className="
+          font-sans text-xs font-medium
+          uppercase tracking-widest text-terracotta
+        ">
+          {project.category}
         </p>
 
-        <h2 className="text-2xl font-semibold">
-        {project.title}
+        {/* Project title */}
+        <h2 className="font-serif text-2xl font-semibold text-navy">
+          {project.title}
         </h2>
 
-        <p className="leading-relaxed text-white/80">
-        {project.summary}
+        {/* Short description */}
+        <p className="
+          font-sans text-sm leading-relaxed text-navy/75
+        ">
+          {project.summary}
         </p>
 
         {/* Technology tags */}
-        <div className="flex flex-wrap gap-2">
-        {project.technologies.map(technology => (
+        <div className="flex flex-wrap gap-2 pt-2">
+          {project.technologies.map(technology => (
             <span
-            key={technology}
-            className="rounded-full bg-white/15 px-3 py-1 text-xs"
+              key={technology}
+              className="
+                rounded-full border border-sand
+                bg-cream px-3 py-1
+                font-sans text-xs text-navy
+              "
             >
-            {technology}
+              {technology}
             </span>
-        ))}
+          ))}
         </div>
 
         {/* View project */}
-        <div className="mt-auto flex items-center gap-2 pt-4">
-        <span className="text-sm font-medium">
+        <div className="
+          mt-auto flex items-center justify-between
+          border-t border-sand pt-4
+          font-sans text-terracotta
+        ">
+          <span className="text-sm font-semibold">
             View Project
-        </span>
+          </span>
 
-        <ArrowRight
-            size={16}
+          <ArrowRight
+            size={18}
             className="
-            transition-transform duration-200
-            group-hover:translate-x-1
+              transition-transform duration-300
+              group-hover:translate-x-1
             "
-        />
+          />
         </div>
-    </div>
+
+      </div>
     </button>
-)
+  )
 }
