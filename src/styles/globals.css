@@ -1,0 +1,377 @@
+
+@import "tailwindcss";
+
+/* ==================== COLOUR THEME ==================== */
+
+@theme {
+    --color-midnight: #02000D;
+    --color-navy: #07203F;
+    --color-cream: #F5EFE8;
+    --color-peach: #D9AA90;
+    --color-terracotta: #A65E46;
+    --color-ivory: #FFFCF8;
+    --color-soft-peach: #EAD4C4;
+    --color-sand: #E6D8CC;
+}
+
+/* ==================== GLOBAL STYLES ==================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: "Times New Roman", serif;
+}
+
+#root {
+    min-height: 100vh;
+    width: 100%;
+}
+
+::selection {
+    background-color: var(--color-soft-peach);
+    color: var(--color-navy);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 4px;
+}
+
+.main {
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==================== ABOUT ME ==================== */
+
+.slideshow-container {
+    position: relative;
+    max-width: 80%;
+    margin: 130px auto 0;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    position: relative;
+    width: 100%;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    width: 100%;
+    height: 550px;
+    display: block;
+    filter: none;
+}
+
+.slide p {
+    margin: 1em 0;
+}
+
+/* Slide 1 */
+
+.slide-text1 {
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    width: 40%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Slide 2 */
+
+.slide-text2 {
+    position: absolute;
+    top: 38%;
+    left: 20%;
+    width: 45%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
+}
+
+.classList {
+    text-align: center;
+    list-style-position: inside;
+    list-style-type: "\2728   ";
+    color: var(--color-terracotta);
+    margin: 1em 0;
+    padding-left: 40px;
+}
+
+/* Slide 3 */
+
+.slide-text3 {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    width: 40%;
+    color: var(--color-navy);
+    font-size: 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Spinning smiley face */
+
+.smileyFace {
+    display: flex;
+    width: 25%;
+    animation: spinSmileyFace 3s
+        cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+}
+
+.smileyFace img {
+    filter: none;
+    max-width: 100%;
+    height: auto;
+}
+
+@keyframes spinSmileyFace {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Slideshow navigation buttons */
+
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    border: 1px solid var(--color-sand);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(7, 32, 63, 0.06);
+    transition: all 0.25s ease;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: var(--color-navy);
+    color: var(--color-cream);
+    border-color: var(--color-navy);
+    box-shadow: 0 4px 16px rgba(7, 32, 63, 0.15);
+}
+
+/* ==================== TRAVELS ==================== */
+
+#map {
+    width: 80%;
+    height: 500px;
+    margin: 130px auto 0;
+    border: 1px solid var(--color-sand);
+    border-radius: 20px;
+    overflow: hidden;
+    color: var(--color-navy);
+    box-shadow: 0 8px 30px rgba(7, 32, 63, 0.08);
+}
+
+.gm-style-iw-chr {
+    height: 10px;
+}
+
+#mapCaption {
+    text-align: center;
+    color: var(--color-navy);
+    font-size: 20px;
+}
+
+#mapCaption p {
+    margin: 1em 0;
+}
+
+/* ==================== CONTACTS ==================== */
+
+.contacts-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.contact {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+}
+
+.contact li {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.contact li:hover {
+    transform: translateY(-5px);
+}
+
+.default-image {
+    width: 50px;
+    height: 50px;
+    transition: opacity 0.3s ease;
+}
+
+.hover-image {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.contact li:hover .default-image {
+    opacity: 0;
+}
+
+.contact li:hover .hover-image {
+    opacity: 1;
+}
+
+/* ==================== RESPONSIVE STYLES ==================== */
+
+@media (max-width: 768px) {
+    .slideshow-container {
+        max-width: 95%;
+        margin-top: 130px;
+    }
+
+    .slide img {
+        height: auto;
+    }
+
+    .slide-text1,
+    .slide-text2,
+    .slide-text3 {
+        position: static;
+        width: 100%;
+        font-size: 16px;
+        padding: 16px 24px;
+    }
+
+    .classList {
+        padding-left: 0;
+    }
+
+    .smileyFace {
+        width: 20%;
+    }
+
+    .prev,
+    .next {
+        top: 120px;
+        width: 36px;
+        height: 36px;
+    }
+
+    #map {
+        width: 90%;
+        height: 400px;
+    }
+
+    #mapCaption {
+        font-size: 16px;
+        padding: 0 20px;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .smileyFace {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== ABOUT WHITEBOARD ==================== */
+
+.about-board {
+    background-image: radial-gradient(
+        var(--color-sand) 1px,
+        transparent 1px
+    );
+    background-size: 22px 22px;
+}
+
+.washi-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 85px;
+    height: 24px;
+    background-color: var(--color-peach);
+    opacity: 0.65;
+    transform: translateX(-50%) rotate(-5deg);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.washi-tape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.2) 4px,
+        rgba(255, 255, 255, 0.2) 8px
+    );
+}
