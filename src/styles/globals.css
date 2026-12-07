@@ -339,3 +339,39 @@ a:focus-visible {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ==================== ABOUT WHITEBOARD ==================== */
+
+.about-board {
+    background-image: radial-gradient(
+        var(--color-sand) 1px,
+        transparent 1px
+    );
+    background-size: 22px 22px;
+}
+
+.washi-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 85px;
+    height: 24px;
+    background-color: var(--color-peach);
+    opacity: 0.65;
+    transform: translateX(-50%) rotate(-5deg);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.washi-tape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.2) 4px,
+        rgba(255, 255, 255, 0.2) 8px
+    );
+}
